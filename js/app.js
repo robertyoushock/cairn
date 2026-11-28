@@ -674,12 +674,33 @@ $('type-form').addEventListener('submit', (e) => {
 });
 
 // ---------- Find data ----------
-const CHIPS = ['texas state house', 'wildfires', 'earthquakes', 'school districts colorado', 'flock cameras', 'fire stations', 'bike lanes'];
+const CHIPS = ['texas state house', 'wildfires', 'school districts colorado', 'flock cameras'];
 for (const c of CHIPS) {
   const b = el('button', { type: 'button', className: 'chip', textContent: c });
   b.addEventListener('click', () => { $('find-text').value = c; $('find-form').requestSubmit(); });
   $('chips').append(b);
 }
+
+$('find-clear')?.addEventListener('click', () => {
+  findToken++;
+  $('find-text').value = '';
+  $('find-results').hidden = true;
+  $('r-verified').replaceChildren();
+  $('r-more').replaceChildren();
+  $('r-progress').textContent = '';
+  status('');
+  $('find-text').focus();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const tag = document.activeElement?.tagName;
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+      e.preventDefault();
+      $('find-text').focus();
+    }
+  }
+});
 
 let findToken = 0;
 let detail = null; // what is open in the preview panel

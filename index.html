@@ -7,7 +7,8 @@
   <meta name="description" content="Click the map to get the ZIP code, district or county boundary you need, then download it for Google Earth, GPS apps or GIS software. Free.">
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <meta name="theme-color" content="#EAE3D2">
+  <meta name="theme-color" content="#EAE3D2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16221B" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Cairn: find and download US map boundaries">
   <meta property="og:description" content="Search in plain words, check it on the map, download for Google Earth, GPS apps or GIS. Free, no account.">
   <meta property="og:image" content="https://robertyoushock.com/cairn/img/social.png">
@@ -83,7 +84,10 @@
         <div class="chips" id="chips"></div>
 
         <div id="find-results" hidden>
-          <h3 id="r-verified-h">Verified sources</h3>
+          <div class="results-head">
+            <h3 id="r-verified-h">Verified sources</h3>
+            <button type="button" id="find-clear" class="linkish">Clear</button>
+          </div>
           <ul id="r-verified" class="picklist results"></ul>
           <h3 id="r-more-h">More from ArcGIS Online</h3>
           <p id="r-progress" class="lead"></p>
@@ -185,7 +189,7 @@
             <label>Paste the link
               <input id="u-url" type="url" placeholder="https://…/FeatureServer/0" spellcheck="false">
             </label>
-            <button type="submit">Open link</button>
+            <button type="submit" class="quiet">Open link</button>
           </form>
         </details>
       </section>
@@ -279,7 +283,6 @@
       <div class="map-hud-bar" aria-hidden="true">
         <div class="hud-chip" id="hud-lat">LAT: 47.9691° N</div>
         <div class="hud-chip" id="hud-lon">LON: 123.4986° W</div>
-        <div class="hud-chip">USGS 24K</div>
       </div>
       <div class="modebar" role="group" aria-label="What a map click does">
         <button type="button" id="mode-spot" aria-pressed="true" title="Click the map to see every boundary at that spot">Boundary View</button>
