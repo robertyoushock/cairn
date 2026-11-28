@@ -78,7 +78,7 @@ Cairn is designed for a desk, where the map has room. On a phone the menu become
 
 <img src="docs/images/architecture.png" alt="Architecture: the page in your browser talks directly to the Census Bureau, federal agencies, ArcGIS Online, OpenFreeMap, open routing servers and geocoders; an optional Cloudflare Worker handles two sources that block browsers">
 
-- **About 3,500 lines of plain HTML, CSS and JavaScript.** There's no framework and no bundler; the files in this repo are what runs.
+- **About 4,600 lines of plain HTML, CSS and JavaScript.** There's no framework and no bundler; the files in this repo are what runs.
 - **No server.** Each visitor's browser talks straight to the data publishers, so more visitors don't cost anything.
 - **Vetting happens live.** Search hits are probed in parallel and results appear as they pass.
 - **Census layers are found by name,** because their ID numbers change with every release.
@@ -103,15 +103,15 @@ The rules that keep it that way are at the top of [`docs/HANDOFF.md`](docs/HANDO
 
 ## Design notes
 
-- **Type:** [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), heavy for the wordmark and headings, regular for reading.
-- **Color:** a field-notebook palette.
+- **Type:** [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) for the wordmark, headings and reading; [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) for coordinates, badges and scale labels.
+- **Color:** a cadastral field-notebook palette in both light and dark modes.
 
-  | Token | Hex | Used for |
-  | --- | --- | --- |
-  | Tape | `#FFC933` | what's selected, what's yours |
-  | Deep teal | `#0A4349` | outlines, primary buttons |
-  | Ink | `#10222B` | text |
-  | Paper / Fog | `#F8F9F7` / `#E6ECEE` | panel and page |
+  | Token | Light | Dark | Used for |
+  | --- | --- | --- | --- |
+  | Tape | `#8B6834` | `#D4A359` | what's selected, focus rings |
+  | Forest teal | `#2F4838` | `#2D5E3E` | outlines, primary buttons |
+  | Ink | `#1E2E24` | `#EAE3D2` | text |
+  | Paper / Fog | `#EAE3D2` / `#DFD6C4` | `#16221B` / `#0F1712` | panel and page |
 
 - **Base map:** a quiet custom style so your shapes are the loudest thing on screen.
 - **Words:** no GIS vocabulary where a plain word works. "Shapes", not "features". "Name each shape by", not "label field".
@@ -128,6 +128,7 @@ The rules that keep it that way are at the top of [`docs/HANDOFF.md`](docs/HANDO
 | v5 | Right-click pick menu, the cairn icon, phone layout, automated checks, this page |
 | v6 | Marathon courses with water stations and mile markers, a backup routing server |
 | v7 | Outline width, keyboard and screen-reader access for the map menus, a yearly course review, three more race cities |
+| v8 | Cadastral field-notebook palette with light/dark mode toggle, live coordinate HUD, and mobile/accessibility contrast fixes |
 
 ## Run it yourself
 
